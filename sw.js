@@ -1,5 +1,5 @@
 const CACHE_NAME = "study-planner-v1";
-const STATIC_CACHE = "study-planner-static-v1";
+const STATIC_CACHE = "study-planner-static-v2";
 
 const APP_SHELL = [
     "./",
@@ -8,6 +8,7 @@ const APP_SHELL = [
     "./style.css",
     "./manifest.json",
     "./pwa.js",
+    "./api.js",
     "./icons/icon-192.png",
     "./icons/icon-512.png"
 ];
@@ -48,6 +49,30 @@ self.addEventListener("fetch", function(event) {
     const request = event.request;
 
     if (request.method !== "GET") {
+        return;
+    }
+
+    // data tugas: kalau offline pakai cache terakhir
+    if (request.url.includes("api.php")) {
+        event.respondWith(
+            fetch(request)
+                .then(function(response) {
+                    if (response.ok) {
+                        const responseCopy = response.clone();
+
+                        caches.open(CACHE_NAME)
+                            .then(function(cache) {
+                                cache.put(request, responseCopy);
+                            });
+                    }
+
+                    return response;
+                })
+                .catch(function() {
+                    return caches.match(request);
+                })
+        );
+
         return;
     }
 
@@ -107,4 +132,4 @@ self.addEventListener("notificationclick", function(event) {
     event.waitUntil(
         clients.openWindow("./")
     );
-});
+});

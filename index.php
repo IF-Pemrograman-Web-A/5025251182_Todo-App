@@ -1,35 +1,5 @@
 <?php
-require_once "config.php";
-
 $page = $_GET['page'] ?? 'personal';
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $title = trim($_POST['title'] ?? '');
-    $description = trim($_POST['description'] ?? '');
-    $deadline = $_POST['deadline'] ?? '';
-    $category = $_POST['category'] ?? 'personal';
-
-    if ($title !== '' && $description !== '') {
-        $stmt = $conn->prepare(
-            "INSERT INTO tasks (title, description, deadline, category) 
-            VALUES (?, ?, NULLIF(?, ''), ?)"
-        );
-
-        $stmt->bind_param(
-            "ssss",
-            $title,
-            $description,
-            $deadline,
-            $category
-        );
-
-        $stmt->execute();
-        $stmt->close();
-
-        header("Location: index.php?page=" . urlencode($category));
-        exit;
-    }
-}
 ?>
 
 <!DOCTYPE html>
@@ -89,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <section class="new-task" aria-labelledby="newTaskTitle">
         <h2 id="newTaskTitle">Create New Task</h2>
         
-        <form action="index.php" method="POST" id="taskForm">
+        <form id="taskForm">
             <label for="taskName">
                 Task Name
             </label>
@@ -163,5 +133,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     });
 </script>
 <script src="pwa.js"></script>
+<script src="api.js"></script>
 </body>
-</html>
+</html>

@@ -148,7 +148,15 @@ function createTask(task) {
         "Edit " + task.name
     );
 
-    editButton.addEventListener(
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.textContent = "Delete";
+    deleteButton.classList.add("delete-button");
+    deleteButton.setAttribute(
+        "aria-label",
+        "Delete " + task.name
+    );
+    deleteButton.addEventListener(
         "click",
         function() {
             const newName = prompt(
@@ -178,16 +186,8 @@ function createTask(task) {
             updateTask(task);
         }
     );
-
-    const deleteButton = document.createElement("button");
-    deleteButton.type = "button";
-    deleteButton.textContent = "Delete";
-    deleteButton.classList.add("delete-button");
-    deleteButton.setAttribute(
-        "aria-label",
-        "Delete " + task.name
-    );
-    deleteButton.addEventListener(
+    
+    editButton.addEventListener(
         "click",
         function() {
             deleteTask(task.id);
