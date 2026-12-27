@@ -1,6 +1,8 @@
-# Study Planner (Todo App) - E07 Deployment
+# E07 - Deployment
+Nama : Yesenia Valencia Wibowo\
+NRP : 5025251182
 
-Aplikasi untuk mengatur tugas kuliah. Backend CRUD memakai REST API (E06), dan pada E07 aplikasi di-deploy ke internet.
+Deskripsi : Web Todo List sebagai Study Planner mahasiswa dengan fitur CRUD Task, pilihan kategori Personal & Shared, deadline, dan Dark Mode dengan ungu as base warna website.
 
 ## Live URL
 https://1182-todoapp.ifree.page
