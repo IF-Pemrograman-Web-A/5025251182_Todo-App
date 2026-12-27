@@ -1,0 +1,4 @@
+# blokir file .env dari browser
+<FilesMatch "^\.env">
+    Require all denied
+</FilesMatch>

@@ -146,6 +146,11 @@ try {
     $method = $_SERVER["REQUEST_METHOD"];
     $id = $_GET["id"] ?? null;
 
+    // hosting gratis hanya terima get dan post
+    if ($method === "POST" && isset($_GET["method"])) {
+        $method = $_GET["method"];
+    }
+
     if ($id !== null && !ctype_digit($id)) {
         sendError(400, "ID tugas tidak valid.");
     }

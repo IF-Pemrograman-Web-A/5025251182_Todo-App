@@ -4,6 +4,12 @@ const editForm = document.getElementById("editForm");
 
 // kirim request ke api
 async function sendRequest(url, method, data) {
+    // put dan delete dikirim lewat post
+    if (method === "PUT" || method === "DELETE") {
+        url = url + "&method=" + method;
+        method = "POST";
+    }
+
     const options = { method: method };
 
     if (data) {
