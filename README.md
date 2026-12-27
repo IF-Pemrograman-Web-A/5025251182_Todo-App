@@ -1,5 +1,7 @@
-# Study Planner (Todo App)
-E06 : Backend CRUD dipindahkan menjadi REST API.
+Nama : Yesenia Valencia Wibowo\
+NRP : 5025251182
+
+Deskripsi : Web Todo List sebagai Study Planner mahasiswa dengan fitur CRUD Task, pilihan kategori Personal & Shared, deadline, dan Dark Mode dengan ungu as base warna website. Yang dikembangkan di E06 yakni backend CRUD dipindahkan menjadi REST API.
 
 ## Endpoint
 
