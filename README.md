@@ -8,6 +8,8 @@ https://1182-todoapp.ifree.page
 ## Jenis Hosting
 Shared hosting gratis (InfinityFree): Apache, PHP, MySQL (MariaDB), HTTPS.
 
+<img width="2878" height="1558" alt="image" src="https://github.com/user-attachments/assets/181784d4-b6eb-4621-a5be-b5f300e7b1f8" />
+
 ## Langkah Deployment
 1. Export database lokal dari phpMyAdmin (format SQL).
 2. Buat akun InfinityFree, hosting account, dan database MySQL.
